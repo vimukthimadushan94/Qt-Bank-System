@@ -1,0 +1,9 @@
+QStackedWidget {
+    background: transparent;
+}
+
+#readingImage{
+    background-image: url(:/card_reading_2.png);
+    background-repeat: no-repeat;
+    background-position: center;
+}

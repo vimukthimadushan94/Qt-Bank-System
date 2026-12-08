@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/">
+        <file>card_reading.png</file>
+        <file>style.qss</file>
+        <file>payment_success.gif</file>
+        <file>card_reading_2.png</file>
+        <file>Adaptic.qss</file>
+    </qresource>
+</RCC>

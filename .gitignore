@@ -1,0 +1,7 @@
+backend/node_modules/
+backend/.env
+bank-automat/build/
+bank-automat/.qtcreator/
+bank-automat/*.user 
+.vscode/
+.idea/

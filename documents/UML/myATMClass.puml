@@ -1,0 +1,333 @@
+@startuml
+
+class MainWindow {
+    - Ui::MainWindow *ui
+    - SessionManager *sessionManager
+    - Reader *pReader
+
+    - HomePage *homePage
+    - LoginPage *loginPage
+    - Dashboard *dashboard
+    - MultiCardDashboardPage *multiCardDashPage
+    - Card *card
+    - CreateCustomerPage *createCustomerAccountPage
+    - CreateAccount *createAccountPage
+    - RegisterDashboard *registerDashboard
+    - CreateCardPage *createCardPage
+    - TransferPage *transferPage
+    - WithdrawPage *withdrawPage
+    - DepositPage *depositPage
+    - TransactionPage *transactionPage
+
+    - ActivityFilter *filter
+
+    + MainWindow(QWidget *parent = nullptr)
+    + ~MainWindow()
+}
+
+class ActivityFilter {
+    - SessionManager *sessionManager
+    + ActivityFilter(SessionManager *session, QObject *parent = nullptr)
+    # bool eventFilter(QObject *obj, QEvent *event)
+}
+
+class Card {
+    - QString cardNumber
+    - QString token
+    + bool isAutherized
+
+    + Card(QObject *parent = nullptr)
+
+    + <<slot>> setAtutherize(QString)
+    + <<slot>> setCardNumber(QString)
+    + <<slot>> getCardNumber()
+}
+
+class CreateAccount {
+    - Ui::CreateAccount *ui
+    - CreateCustomerPage *createCustomerPage
+    - QNetworkAccessManager *manager
+
+    + CreateAccount(QWidget *parent = nullptr)
+    + ~CreateAccount()
+
+    + void populateComboBox(QJsonObject)
+
+    + <<slot>> prepareCustomerListComboBox()
+    + <<slot>> createAccountSlot()
+
+    + <<signal>> navigateToRegisterDashboard()
+}
+
+class CreateCardPage {
+    - Ui::CreateCardPage *ui
+    - QNetworkAccessManager *manager
+
+    + CreateCardPage(QWidget *parent = nullptr)
+    + ~CreateCardPage()
+
+    + void populateComboBox(QJsonObject)
+
+    + <<slot>> prepareCustomerListComboBox()
+    + <<slot>> handleSubmitBtn()
+
+    + <<signal>> requestOpenRegisterDashboard()
+}
+
+class Dashboard {
+    - Ui::Dashboard *ui
+    - QString accountType
+    - int accountId
+    - QNetworkAccessManager *manager
+
+    + Dashboard(QWidget *parent = nullptr)
+    + ~Dashboard()
+
+    + void setType(QString)
+    + QString getAccountType()
+    + void setAccounId(int)
+    + int getAccountId()
+
+    - QString getType()
+
+    + <<slot>> showAccountInfo()
+    + <<slot>> showWidrawPage()
+    + <<slot>> setAccountId(int)
+
+    + <<signal>> requestOpenTransferPage()
+    + <<signal>> reqestSetType(QString)
+    + <<signal>> requestGetAccountInfo()
+    + <<signal>> requestShowWidrawPage(int)
+    + <<signal>> requestSetAccountId(int)
+    + <<signal>> requestShowDepositPage()
+    + <<signal>> requestShowTransactionPage()
+}
+
+class DepositPage {
+    - Ui::DepositPage *ui
+    - int accountId
+    - QNetworkAccessManager *manager
+
+    + DepositPage(QWidget *parent = nullptr)
+    + ~DepositPage()
+
+    + void setAccountId(int)
+    + int getAccountId()
+
+    + <<slot>> setAccountIdSlot(int)
+    + <<slot>> hadleSubmit(QString)
+
+    + <<signal>> requestSetAccountId(int)
+    + <<signal>> requestShowDashhboard()
+}
+
+class Environment {
+    + Environment()
+    + {static} QString GetBaseUrl()
+}
+
+class HomePage {
+    - Ui::HomePage *ui
+
+    + HomePage(QWidget *parent = nullptr)
+    + ~HomePage()
+
+    + <<signal>> handleLoginBtnWithoutCard(QString)
+    + <<signal>> handleRegisterBtn()
+}
+
+class LoginPage {
+    - Ui::LoginPage *ui
+    - int noOfAttemps
+    - QNetworkAccessManager *manager
+    - QString currentCardNumber
+
+    + LoginPage(QWidget *parent = nullptr)
+    + ~LoginPage()
+
+    + void hadleLogin(QString value)
+    + void setCurrentCardNumber(QString)
+
+    + <<slot>> handleCardNumber(QByteArray)
+
+    + <<signal>> requestShowLogin(QString)
+    + <<signal>> requestShowDashboard(QString)
+    + <<signal>> resetNumberOfAttemps()
+    + <<signal>> requestLogout()
+}
+
+class MultiCardDashboardPage {
+    - Ui::CreditCardDashboardPage *ui
+    - QNetworkAccessManager *manager
+
+    + MultiCardDashboardPage(QWidget *parent = nullptr)
+    + ~MultiCardDashboardPage()
+
+    + <<signal>> requestShowAccountDashboard(QString)
+    + <<signal>> requestGetOwnAccountDetails(QString)
+}
+
+class NumberPad {
+    - Ui::NumberPad *ui
+
+    + NumberPad(QWidget *parent = nullptr)
+    + ~NumberPad()
+
+    + void setAsPassword(bool isPassword)
+
+    + <<signal>> submitPressed(QString value)
+}
+
+class Reader {
+    - QSerialPort *port
+
+    + Reader(QObject *parent = nullptr)
+    + ~Reader()
+
+    + void readInfo()
+    + bool open()
+
+    + <<signal>> sendData(QByteArray)
+
+    - <<slot>> handleInterrupt()
+}
+
+class RegisterDashboard {
+    - Ui::RegisterDashboard *ui
+
+    + RegisterDashboard(QWidget *parent = nullptr)
+    + ~RegisterDashboard()
+
+    + <<signal>> requestOpenCustomerRegisterPage()
+    + <<signal>> requestOpenAccountPage()
+    + <<signal>> requestOpenCardCreatePage()
+    + <<signal>> requestShowRegisterDashboard()
+    + <<signal>> requestShowHome()
+}
+
+class SessionManager {
+    - QString accessToken
+    - QNetworkAccessManager *manager
+    - QTimer *idleTimer
+    - QTimer *loginTimer
+
+    + QString cardNumber
+    + QString cardType
+    + QString loginStatus
+
+    + SessionManager(QObject *parent = nullptr)
+
+    + void setToken(QString token)
+    + QString getToken()
+    + void validateToken()
+
+    + <<slot>> handleLoginRequest(QString)
+    + <<slot>> handleLogOut()
+
+    + <<slot>> startAppTimer()
+    + <<slot>> startLoginTimer()
+    + <<slot>> stopAppTimer()
+    + <<slot>> stopLoginTimer()
+
+    + <<signal>> sessionValid()
+    + <<signal>> sessionInvalid()
+    + <<signal>> showMultiCardDashboard()
+    + <<signal>> showAccountDashboard(QString)
+    + <<signal>> loggedOut()
+    + <<signal>> showHomePage()
+}
+
+class TransactionPage {
+    - Ui::TransactionPage *ui
+    - int accountId
+    - QNetworkAccessManager *manager
+
+    + TransactionPage(QWidget *parent = nullptr)
+    + ~TransactionPage()
+
+    + int getAccountId()
+    + void setAccountId(int)
+
+    + <<slot>> setAccountIdSlot(int)
+    + <<slot>> prepareTable()
+
+    + <<signal>> requestShowDashboard()
+}
+
+class TransferPage {
+    - Ui::TransferPage *ui
+    - int accountId
+    - QNetworkAccessManager *manager
+
+    + TransferPage(QWidget *parent = nullptr)
+    + ~TransferPage()
+
+    + void populateComboBox(QJsonObject)
+    + int getAccountId()
+    + void setAccountId(int)
+
+    + <<slot>> prepareAccountListComboBox()
+    + <<slot>> handleTransferSubmit(QString)
+    + <<slot>> setAccountIdSlot(int)
+
+    + <<signal>> requestGetOwnDebitAccount()
+    + <<signal>> requestShowDashboard()
+    + <<signal>> requestSetAccuontId(int)
+}
+
+class WithdrawPage {
+    - Ui::WithdrawPage *ui
+    - int accountId
+    - QNetworkAccessManager *manager
+
+    + WithdrawPage(QWidget *parent = nullptr)
+    + ~WithdrawPage()
+
+    + void setAccountId(int)
+    + int getAccountId()
+
+    + <<slot>> setAccountIdSlot(int)
+    + <<slot>> hadleSubmit(QString value)
+
+    + <<signal>> requestSetAccuontId(int)
+    + <<signal>> requestShowDashhboard()
+}
+
+class SessionManager
+class Reader
+class HomePage
+class LoginPage
+class Dashboard
+class MultiCardDashboardPage
+class Card
+class CreateCustomerPage
+class CreateAccount
+class RegisterDashboard
+class CreateCardPage
+class TransferPage
+class WithdrawPage
+class DepositPage
+class TransactionPage
+class ActivityFilter
+
+
+
+ActivityFilter --> SessionManager
+MainWindow --> SessionManager
+MainWindow --> Reader
+MainWindow --> HomePage
+MainWindow --> LoginPage
+MainWindow --> Dashboard
+MainWindow --> MultiCardDashboardPage
+MainWindow --> Card
+MainWindow --> CreateCustomerPage
+MainWindow --> CreateAccount
+MainWindow --> RegisterDashboard
+MainWindow --> CreateCardPage
+MainWindow --> TransferPage
+MainWindow --> WithdrawPage
+MainWindow --> DepositPage
+MainWindow --> TransactionPage
+MainWindow --> ActivityFilter
+
+@enduml

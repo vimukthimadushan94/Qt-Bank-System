@@ -1,0 +1,48 @@
+@startuml
+left to right direction
+
+actor Customer
+actor "RFID Reader" as RFIDReader
+actor "Database" as DB
+
+rectangle "Bank ATM " {
+
+    usecase "Authenticate User" as UC_Auth
+    usecase "Read RFID Card" as UC_ReadRFID
+
+    usecase "Withdraw Money" as UC_Withdraw
+    usecase "Deposit Money" as UC_Deposit
+    usecase "Transfer Money" as UC_Transfer
+    usecase "View Transaction History" as UC_History
+
+    usecase "Create Customer" as UC_CreateCustomer
+    usecase "Create Account" as UC_CreateAccount
+}
+
+
+Customer --> UC_Withdraw
+Customer --> UC_Deposit
+Customer --> UC_Transfer
+Customer --> UC_History
+Customer --> UC_CreateCustomer
+Customer --> UC_CreateAccount
+
+RFIDReader --> UC_ReadRFID
+
+UC_Withdraw .> UC_Auth : <<include>>
+UC_Deposit .> UC_Auth : <<include>>
+UC_Transfer .> UC_Auth : <<include>>
+UC_History .> UC_Auth : <<include>>
+
+UC_Auth .> UC_ReadRFID : <<include>>
+
+
+UC_Withdraw --> DB
+UC_Deposit --> DB
+UC_Transfer --> DB
+UC_History --> DB
+UC_CreateCustomer --> DB
+UC_CreateAccount --> DB
+UC_Auth --> DB
+
+@enduml
