@@ -13,6 +13,12 @@ Sovelluksessa toteutetaan seuraavat toiminnot:
 ER kaavio
 ![ER kaavio](/documents/er_kaavio_v2.png)
 
+## Project Demonstration
+
+[![Watch Project Demonstration](https://img.youtube.com/vi/PD5hkOMeg1g/0.jpg)](https://www.youtube.com/watch?v=PD5hkOMeg1g)
+
+**Click the image above to watch the project demonstration on YouTube.**
+
 ## Käyttötapauskaavio
 ![ER kaavio](/documents/UML/myUseCase.png)
 
@@ -27,4 +33,6 @@ ER kaavio
 
 ## Poster
 ![Käyttöönottokaavio](/documents/poster_spl_11.png)
+
+
 
